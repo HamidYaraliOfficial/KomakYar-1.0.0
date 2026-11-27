@@ -1,0 +1,19 @@
+Cafe Bazaar listing texts — KomakYar (English reference)
+=========================================================
+Name (EN): KomakYar         Name (FA): کمک‌یار
+Package  : com.hamidyarali.komakyar   Version 1.0.0 (10000)
+
+Short description:
+Offline first-aid, earthquake and emergency guide — works without internet.
+
+Full description:
+KomakYar is a fully offline emergency guide in Persian. No internet, no sign-up, no Android permissions.
+• 125 step-by-step guides in 9 categories (first aid, emergency centre, earthquake, disasters, infrastructure outages, mental health, vulnerable groups, travel/outdoors, civilian preparedness)
+• Adult / child / infant guidance kept separate (e.g., CPR, choking)
+• Always-visible emergency buttons for 110 / 115 / 125 — they only open the phone dialer; nothing is called without your action
+• Offline Persian search, emergency-bag calculator, printable family plan, editable checklists, notes
+• Tools: flashlight, compass, siren, stopwatch/timer, coordinate text for sharing
+• Quizzes, practice scenarios, 14-day readiness plan; optional PIN lock; dark theme, large text, battery saver
+IMPORTANT: general education only — not a substitute for emergency services, a doctor or hands-on training. Content has NOT yet been reviewed by medical professionals (each guide is labelled "unreviewed" with its sources). The app gives no medication doses.
+
+Reviewer note: local-assets WebView shell; no permissions; flashlight via CameraManager.setTorchMode (no camera permission); call button uses ACTION_DIAL only; no network access (strict CSP); no ads, accounts, payments or analytics; release-signed (RSA-4096, v1+v2+v3).
