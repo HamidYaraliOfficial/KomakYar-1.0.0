@@ -1,0 +1,20 @@
+{
+  "name": "komakyar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KomakYar - offline emergency preparedness guide (WebView app for Android)",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/build-content.mjs --strict && node scripts/validate-data.mjs",
+    "build:www": "node scripts/build-www.mjs",
+    "build:apk": "node scripts/build-apk.mjs",
+    "verify:apk": "node scripts/verify-apk.mjs",
+    "test": "node tests/run-all.mjs"
+  },
+  "devDependencies": {
+    "es-check": "7.2.1",
+    "esbuild": "0.24.2",
+    "playwright": "1.49.1",
+    "vazirmatn": "33.0.3"
+  }
+}
