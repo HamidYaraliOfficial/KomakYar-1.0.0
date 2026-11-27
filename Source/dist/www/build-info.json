@@ -1,0 +1,62 @@
+{
+ "version": "1.0.0",
+ "content": "2026-11-23",
+ "counts": {
+  "guides": 125,
+  "quizzes": 47,
+  "scenarios": 4,
+  "checklists": 12
+ },
+ "files": [
+  {
+   "file": "app.css",
+   "bytes": 19961,
+   "sha256": "74693a062f576ca1d8f5345e7007e745041e0748f1f71c58d79c1df58ca85c3a"
+  },
+  {
+   "file": "app.js",
+   "bytes": 102118,
+   "sha256": "e950e610b2955cbe9310e2ebf80af85306533c03f8df42d62d19b71e3e78090f"
+  },
+  {
+   "file": "boot.js",
+   "bytes": 3108,
+   "sha256": "e42b0bf06647d3f55bb847b9e75175ec22491de71e913ab867d2bb6841dc3463"
+  },
+  {
+   "file": "data.js",
+   "bytes": 366933,
+   "sha256": "d9f59e4c141a0ee3917f890134928ba98139e9b383dcfb87a1552b78e4c8ab14"
+  },
+  {
+   "file": "fonts/OFL.txt",
+   "bytes": 4391,
+   "sha256": "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31"
+  },
+  {
+   "file": "fonts/README.txt",
+   "bytes": 130,
+   "sha256": "b69e97c4b8c5a2f764c82bb774a8607fe1aac0f0cfebbc3c2f552c31f0584edd"
+  },
+  {
+   "file": "fonts/Vazirmatn-Bold.woff2",
+   "bytes": 51020,
+   "sha256": "836fae7d42d83faa249bc00e0099592be98a1fa260d22d82f269b6091e585627"
+  },
+  {
+   "file": "fonts/Vazirmatn-Medium.woff2",
+   "bytes": 51128,
+   "sha256": "3333e31188a2b628db8780ca22fd5aad85bc083ccee9beb8d4d52db18cb98d48"
+  },
+  {
+   "file": "fonts/Vazirmatn-Regular.woff2",
+   "bytes": 50684,
+   "sha256": "e382101336c6eb32cfb31381c027d02d2e0354bad08f6a395d4088beb3db3d91"
+  },
+  {
+   "file": "index.html",
+   "bytes": 1037,
+   "sha256": "f658329742b8161ca3713d4006fee9b01bcb461c1a466de25d75e472158d420a"
+  }
+ ]
+}

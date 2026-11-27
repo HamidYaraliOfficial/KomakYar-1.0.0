@@ -1,0 +1,25 @@
+{
+ "failed": 0,
+ "steps": [
+  {
+   "step": "اعتبارسنجی محتوا (strict)",
+   "ok": true
+  },
+  {
+   "step": "اعتبارسنجی داده‌ها",
+   "ok": true
+  },
+  {
+   "step": "ساخت www + ES-check + CSS lint",
+   "ok": true
+  },
+  {
+   "step": "تست‌های رابط (Playwright)",
+   "ok": true
+  },
+  {
+   "step": "بازسازی و مقایسه + بررسی APK",
+   "ok": true
+  }
+ ]
+}
