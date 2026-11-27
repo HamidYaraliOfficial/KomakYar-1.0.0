@@ -1,0 +1,19 @@
+version: 2.11.1
+apkFileName: komakyar.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: '24'
+  targetSdkVersion: '34'
+packageInfo:
+  forcedPackageId: '127'
+versionInfo:
+  versionCode: '10000'
+  versionName: 1.0.0
+resourcesAreCompressed: false
+sharedLibrary: false
+sparseResources: false
+doNotCompress:
+- resources.arsc

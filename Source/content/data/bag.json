@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "updated": "2026-11-23",
+  "disclaimer": "مقادیر فقط پیشنهاد برنامه‌ریزی‌اند و قانون قطعی نیستند. نیاز واقعی به سن، سلامت، اقلیم و شرایط خانواده بستگی دارد. وزن‌ها تقریبی و تخمینی‌اند. این ابزار هیچ دارو یا دوزی پیشنهاد نمی‌دهد.",
+  "horizons": [
+    { "id": "d1", "days": 1, "label": "۱ روز" },
+    { "id": "d3", "days": 3, "label": "۳ روز (پیش‌فرض)" },
+    { "id": "d7", "days": 7, "label": "۷ روز" }
+  ],
+  "climate": [
+    { "id": "mild", "label": "معتدل", "waterFactor": 1 },
+    { "id": "hot", "label": "گرم و خشک", "waterFactor": 1.5, "note": "در هوای گرم نیاز به آب بیشتر است؛ ضریب ۱٫۵ یک تخمین ساده برای برنامه‌ریزی است، نه عدد رسمی." },
+    { "id": "cold", "label": "سرد", "waterFactor": 1, "note": "در هوای سرد لباس گرم و پتوی بیشتر در نظر بگیرید." }
+  ],
+  "persons": [
+    { "id": "adult", "label": "بزرگسال" },
+    { "id": "child", "label": "کودک (۱ تا ۱۲ سال)" },
+    { "id": "infant", "label": "نوزاد (زیر ۱ سال)" },
+    { "id": "elder", "label": "سالمند (۶۵ سال به بالا)" }
+  ],
+  "needs": [
+    { "id": "meds", "label": "دارو یا درمان منظم" },
+    { "id": "disability", "label": "معلولیت یا وسیلهٔ کمکی" },
+    { "id": "diet", "label": "رژیم غذایی خاص یا حساسیت غذایی" },
+    { "id": "pregnant", "label": "بارداری یا شیردهی" }
+  ],
+  "groups": [
+    { "id": "water-food", "title": "آب و مواد غذایی" },
+    { "id": "firstaid", "title": "کمک‌های اولیه" },
+    { "id": "comms-light", "title": "ارتباطات و روشنایی" },
+    { "id": "docs-money", "title": "مدارک و پول" },
+    { "id": "clothes", "title": "لباس و وسایل شخصی" }
+  ],
+  "items": [
+    { "id": "water", "g": "water-food", "t": "آب آشامیدنی", "mode": "perPersonDay", "n": 4, "unit": "لیتر", "wt": 1, "ess": true, "exp": true,
+      "basis": "Ready.gov و CDC دست‌کم حدود یک گالن (حدود ۴ لیتر) برای هر نفر در روز توصیه می‌کنند (نوشیدن و بهداشت). کودکان، شیرده‌ها، بیماران و هوای گرم به آب بیشتری نیاز دارند.", "src": "ready-water cdc-water" },
+    { "id": "food", "g": "water-food", "t": "غذای ماندگار آماده‌خوردن (کنسرو، خشکبار، بیسکویت، نان خشک)", "mode": "perPersonDay", "n": 3, "unit": "وعده", "wt": 0.4, "ess": true, "exp": true,
+      "basis": "Ready.gov دست‌کم غذای غیرفاسدشدنی برای ۳ روز را توصیه می‌کند. تعداد وعده و وزن هر وعده تخمین ساده است.", "src": "ready-general" },
+    { "id": "opener", "g": "water-food", "t": "بازکن کنسرو یا ابزار ساده بازکردن بسته‌بندی", "mode": "perFamily", "n": 1, "unit": "عدد", "wt": 0.1 },
+    { "id": "dishes", "g": "water-food", "t": "ظرف، لیوان و قاشق سبک یا یک‌بارمصرف", "mode": "perPerson", "n": 1, "unit": "دست", "wt": 0.1 },
+    { "id": "container", "g": "water-food", "t": "ظرف دردار تمیز برای نگهداری آب", "mode": "perFamily", "n": 1, "unit": "عدد", "wt": 0.3,
+      "basis": "برای ایمن‌کردن آب مشکوک، راهنمای «آلودگی احتمالی آب» را ببینید.", "src": "who-food-keys" },
+    { "id": "infant-food", "g": "water-food", "t": "شیر مادر یا شیر خشک و غذای کمکی مناسب نوزاد", "mode": "usual", "unit": "طبق مصرف معمول × تعداد روزها", "who": "infant", "wt": 0.5, "ess": true, "exp": true,
+      "basis": "برای نوزاد، تغذیه با شیر مادر ادامه یابد؛ در صورت شیر خشک، آب ایمن هم لازم است.", "src": "unicef-who-feeding" },
+    { "id": "special-food", "g": "water-food", "t": "غذای مناسب رژیم خاص یا حساسیت غذایی", "mode": "usual", "unit": "طبق مصرف معمول × تعداد روزها", "need": "diet", "wt": 0.5, "exp": true },
+
+    { "id": "fa-kit", "g": "firstaid", "t": "جعبهٔ کمک‌های اولیه", "mode": "perFamily", "n": 1, "unit": "جعبه", "wt": 0.8, "ess": true, "exp": true,
+      "basis": "محتوای جعبه را با فهرست «جعبهٔ کمک‌های اولیه خانه» تطبیق دهید.", "src": "redcross-fa" },
+    { "id": "gauze", "g": "firstaid", "t": "گاز استریل و پانسمان", "mode": "enough", "unit": "به‌اندازهٔ کافی", "wt": 0.1, "exp": true },
+    { "id": "bandage", "g": "firstaid", "t": "باند کشی و باند فشاری", "mode": "enough", "unit": "به‌اندازهٔ کافی", "wt": 0.1 },
+    { "id": "plaster", "g": "firstaid", "t": "چسب زخم و چسب پزشکی", "mode": "enough", "unit": "به‌اندازهٔ کافی", "wt": 0.05, "exp": true },
+    { "id": "gloves", "g": "firstaid", "t": "دستکش یک‌بارمصرف", "mode": "enough", "unit": "به‌اندازهٔ کافی", "wt": 0.05 },
+    { "id": "tools", "g": "firstaid", "t": "قیچی کوچک و پنس", "mode": "perFamily", "n": 1, "unit": "دست", "wt": 0.1 },
+    { "id": "hygiene-fa", "g": "firstaid", "t": "صابون، ضدعفونی‌کنندهٔ دست و دستمال مرطوب", "mode": "enough", "unit": "به‌اندازهٔ کافی", "wt": 0.2, "exp": true },
+    { "id": "meds", "g": "firstaid", "t": "داروهای تجویزشدهٔ شخصی (به همراه فهرست نام داروها طبق نسخه)", "mode": "usual", "unit": "طبق نظر پزشک یا داروساز", "need": "meds", "wt": 0.3, "ess": true, "exp": true,
+      "basis": "مقدار و مدت ذخیرهٔ دارو را با پزشک یا داروساز هماهنگ کنید. اپ هیچ دارویی یا دوزی پیشنهاد نمی‌دهد.", "src": "ready-general" },
+
+    { "id": "flashlight", "g": "comms-light", "t": "چراغ‌قوه (ترجیحاً یکی برای هر نفر)", "mode": "perPerson", "n": 1, "unit": "عدد", "wt": 0.2, "ess": true,
+      "basis": "به‌جای شمع از چراغ‌قوه استفاده کنید تا خطر آتش و CO کم شود.", "src": "ready-general" },
+    { "id": "batteries", "g": "comms-light", "t": "باتری اضافه (متناسب با چراغ‌قوه و رادیو)", "mode": "enough", "unit": "به‌اندازهٔ کافی", "wt": 0.15, "exp": true },
+    { "id": "powerbank", "g": "comms-light", "t": "پاوربانک شارژشده", "mode": "perFamily", "n": 1, "unit": "عدد", "wt": 0.3, "ess": true },
+    { "id": "cable", "g": "comms-light", "t": "کابل شارژ", "mode": "perFamily", "n": 1, "unit": "عدد", "wt": 0.05 },
+    { "id": "radio", "g": "comms-light", "t": "رادیوی باتری‌خور یا کوکی", "mode": "perFamily", "n": 1, "unit": "عدد", "wt": 0.3, "ess": true },
+    { "id": "whistle", "g": "comms-light", "t": "سوت اضطراری", "mode": "perPerson", "n": 1, "unit": "عدد", "wt": 0.02, "ess": true },
+
+    { "id": "id-docs", "g": "docs-money", "t": "مدارک شناسایی", "mode": "perPerson", "n": 1, "unit": "دست", "wt": 0.05, "ess": true },
+    { "id": "doc-copies", "g": "docs-money", "t": "کپی مدارک مهم در کیسهٔ ضدآب", "mode": "perFamily", "n": 1, "unit": "دست", "wt": 0.1 },
+    { "id": "med-info", "g": "docs-money", "t": "اطلاعات پزشکی ضروری (گروه خونی، حساسیت‌ها، بیماری‌ها) روی کاغذ", "mode": "perPerson", "n": 1, "unit": "برگه", "wt": 0.02, "ess": true },
+    { "id": "contacts", "g": "docs-money", "t": "فهرست شمارهٔ تماس خانواده و آشنایان روی کاغذ", "mode": "perFamily", "n": 1, "unit": "برگه", "wt": 0.02, "ess": true },
+    { "id": "cash", "g": "docs-money", "t": "مقداری پول نقد (خرد)", "mode": "perFamily", "n": 1, "unit": "مجموعه", "wt": 0.05 },
+    { "id": "insurance", "g": "docs-money", "t": "اطلاعات بیمه (کارت یا یادداشت)", "mode": "perFamily", "n": 1, "unit": "مجموعه", "wt": 0.02 },
+
+    { "id": "clothes", "g": "clothes", "t": "یک دست لباس اضافه", "mode": "perPerson", "n": 1, "unit": "دست", "wt": 0.8 },
+    { "id": "shoes", "g": "clothes", "t": "کفش محکم و مناسب راه رفتن", "mode": "perPerson", "n": 1, "unit": "جفت", "wt": 0.8 },
+    { "id": "warm", "g": "clothes", "t": "لباس گرم", "mode": "perPerson", "n": 1, "unit": "دست", "wt": 0.7, "climate": ["cold", "mild"] },
+    { "id": "blanket", "g": "clothes", "t": "پتوی سبک یا ترموپتو", "mode": "perPerson", "n": 1, "unit": "عدد", "wt": 0.4 },
+    { "id": "hygiene", "g": "clothes", "t": "وسایل بهداشتی شخصی (مسواک، دستمال، بهداشتی بانوان)", "mode": "perPerson", "n": 1, "unit": "ست", "wt": 0.3 },
+    { "id": "mask", "g": "clothes", "t": "ماسک مناسب گردوغبار معمولی", "mode": "perPerson", "n": 1, "unit": "عدد", "wt": 0.02,
+      "basis": "این ماسک فقط برای گردوغبار معمولی است و حفاظت تضمین‌شده در برابر مواد شیمیایی یا پرتویی نیست.", "src": "cdc-chem" },
+    { "id": "infant-needs", "g": "clothes", "t": "وسایل نوزاد (پوشک، لباس، پتو، وسایل شست‌وشو)", "mode": "usual", "unit": "طبق مصرف معمول × تعداد روزها", "who": "infant", "wt": 1.0, "ess": true },
+    { "id": "child-comfort", "g": "clothes", "t": "اسباب‌بازی یا کتاب کوچک برای آرام‌کردن کودک", "mode": "perPerson", "n": 1, "unit": "عدد", "who": "child", "wt": 0.2 },
+    { "id": "elder-needs", "g": "clothes", "t": "وسایل سالمند (عینک یدکی، سمعک و باتری، عصا یا واکر در صورت نیاز)", "mode": "usual", "unit": "طبق نیاز", "who": "elder", "wt": 0.5 },
+    { "id": "disability-needs", "g": "clothes", "t": "وسایل کمکی و یدکی افراد دارای معلولیت (باتری ویلچر، لوازم مصرفی، شارژر)", "mode": "usual", "unit": "طبق نیاز", "need": "disability", "wt": 0.8 },
+    { "id": "pregnant-needs", "g": "clothes", "t": "پوشهٔ پزشکی بارداری و لوازم زایمان یا شیردهی", "mode": "usual", "unit": "طبق نیاز", "need": "pregnant", "wt": 0.5 }
+  ]
+}

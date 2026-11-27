@@ -1,0 +1,43 @@
+plugins { id 'com.android.application' }
+
+def props = new Properties()
+def pf = file("${rootDir}/../../../Keystore/keystore.properties")
+if (pf.exists()) pf.withInputStream { props.load(it) }
+def kv = { String k, String env -> props.getProperty(k) ?: System.getenv(env) }
+
+android {
+    namespace 'com.hamidyarali.komakyar'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.hamidyarali.komakyar'
+        minSdk 24
+        targetSdk 34
+        versionCode 10000   // major*10000 + minor*100 + patch
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        release {
+            def sf = kv('storeFile', 'KY_KEYSTORE')
+            if (sf) {
+                storeFile (new File(sf).isAbsolute() ? new File(sf) : new File(pf.parentFile, sf))
+                storePassword kv('storePassword', 'KY_KEYSTORE_PASSWORD')
+                keyAlias kv('keyAlias', 'KY_KEY_ALIAS')
+                keyPassword kv('keyPassword', 'KY_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            debuggable false
+            if (kv('storeFile', 'KY_KEYSTORE')) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    sourceSets { main { assets.srcDirs += "$buildDir/generated/www" } }
+}
+tasks.register('syncWww', Copy) {
+    from "${rootDir}/../../dist/www"
+    into "$buildDir/generated/www/www"
+}
+preBuild.dependsOn 'syncWww'
